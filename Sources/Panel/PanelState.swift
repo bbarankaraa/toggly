@@ -9,16 +9,20 @@ final class PanelState: ObservableObject {
     @Published var micMuted = false
     @Published var keyboardOn = false
     @Published var hiddenShown = false
+    @Published var serverCount = 0
     @Published var message: String?
     @Published var busy = false
     @Published var page: PanelPage = .controls
 
     private let services: SystemServices
     private let settings: AppSettings
+    private let servers: ServerService
 
-    init(services: SystemServices = .live, settings: AppSettings = .shared) {
+    init(services: SystemServices = .live, settings: AppSettings = .shared,
+         servers: ServerService = SystemServers()) {
         self.services = services
         self.settings = settings
+        self.servers = servers
     }
 
     func refresh() {
@@ -29,6 +33,9 @@ final class PanelState: ObservableObject {
             self?.keyboardOn = keyboard
             self?.hiddenShown = hidden
         })
+        Background.run(servers.servers) { [weak self] in
+            self?.serverCount = $0.filter { !$0.isDatabase }.count
+        }
     }
 
     func tile(for feature: Feature) -> TileModel {
@@ -47,6 +54,9 @@ final class PanelState: ObservableObject {
             model.icon = hiddenShown ? "eye.fill" : "eye.slash.fill"
             model.subtitle = hiddenShown ? "Görünür" : "Gizli"
             model.active = hiddenShown
+        case .servers:
+            model.subtitle = serverCount > 0 ? "\(serverCount) açık" : "Açık yok"
+            model.active = serverCount > 0
         default:
             break
         }
@@ -61,6 +71,7 @@ final class PanelState: ObservableObject {
         case .cleaner: CleanerWindowController.shared.show()
         case .memory: MemoryWindowController.shared.show()
         case .startup: StartupWindowController.shared.show()
+        case .servers: ServersWindowController.shared.show()
         case .files: FilesWindowController.shared.show()
         case .uninstaller: UninstallerWindowController.shared.show()
         case .eject: ejectAll()

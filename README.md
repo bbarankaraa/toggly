@@ -22,6 +22,7 @@ araçları tek bir panelde toplar.
 - **Sistem temizliği:** önbellek, günlük, çökme raporu ve geçici dosyaları tara; seçtiklerini çöpe taşı.
 - **Bellek temizliği:** açık uygulamaları RAM kullanımına göre gör, seçtiklerini kapat; istediklerini kilitleyip koru.
 - **Başlangıç ve arka plan:** Mac açılınca başlayanları kapat, geri aç; arka planda çalışan uygulamaları kapat.
+- **Açık sunucular:** terminalde unuttuğun yerel sunucuları proje adı ve portuyla gör, aç ya da durdur.
 - **Büyük ve kopya dosyalar:** yer kaplayan dosyaları, unutulmuş kurulum dosyalarını ve birebir kopyaları bul.
 - **Temizlik modu:** klavyeyi silerken ekranı karart ve tuşları kilitle.
 - **Rutin:** günlük görevler, haftalık ve aylık ilerleme.
@@ -63,7 +64,7 @@ Sources/
   System/      sistem servisleri (mikrofon, klavye ışığı, çöp, diskler, gizli dosyalar)
   Panel/       menü çubuğu paneli ve özelleştirme penceresi
   Settings/    ayarlar penceresi
-  Features/    rutin, temizlik, bellek, başlangıç, dosyalar, kaldırıcı, pencere yerleştirme, metin kopyalama, temizlik modu
+  Features/    rutin, temizlik, bellek, başlangıç, sunucular, dosyalar, kaldırıcı, pencere yerleştirme, metin kopyalama, temizlik modu
 ```
 
 ## Gereksinimler

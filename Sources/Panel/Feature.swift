@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Feature: String, CaseIterable, Identifiable {
-    case mic, keyboard, trash, cleaner, memory, startup, files, uninstaller, eject, hidden, textCapture, cleaning
+    case mic, keyboard, trash, cleaner, memory, startup, servers, files, uninstaller, eject, hidden, textCapture, cleaning
     var id: String { rawValue }
 
     var title: String {
@@ -12,6 +12,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .cleaner: return "Sistem Temizliği"
         case .memory: return "Bellek Temizliği"
         case .startup: return "Başlangıç ve Arka Plan"
+        case .servers: return "Açık Sunucular"
         case .files: return "Büyük ve Kopya Dosyalar"
         case .uninstaller: return "Uygulama Kaldır"
         case .eject: return "Diskleri Çıkar"
@@ -26,6 +27,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .cleaner: return "Temizlik"
         case .memory: return "Bellek"
         case .startup: return "Başlangıç"
+        case .servers: return "Sunucular"
         case .files: return "Dosyalar"
         case .uninstaller: return "Kaldırıcı"
         default: return title
@@ -40,6 +42,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .cleaner: return "wand.and.stars"
         case .memory: return "memorychip"
         case .startup: return "bolt.fill"
+        case .servers: return "server.rack"
         case .files: return "doc.on.doc.fill"
         case .uninstaller: return "xmark.app.fill"
         case .eject: return "eject.fill"
@@ -57,6 +60,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .cleaner: return .teal
         case .memory: return .cyan
         case .startup: return .yellow
+        case .servers: return .mint
         case .files: return .brown
         case .uninstaller: return .pink
         case .eject: return .blue
@@ -77,7 +81,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .eject: return "Harici"
         case .textCapture: return "Ekrandan"
         case .cleaning: return "Klavye kilidi"
-        case .mic, .keyboard, .hidden: return ""
+        case .mic, .keyboard, .hidden, .servers: return ""
         }
     }
 }
