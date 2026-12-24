@@ -12,9 +12,21 @@ struct MemoryApp: Identifiable {
     var selected = false
 }
 
+enum MemoryPressure: Int32 {
+    case normal = 1, warning = 2, critical = 4
+
+    static var current: MemoryPressure {
+        var level: Int32 = 1
+        var size = MemoryLayout<Int32>.size
+        guard sysctlbyname("kern.memorystatus_vm_pressure_level", &level, &size, nil, 0) == 0 else { return .normal }
+        return MemoryPressure(rawValue: level) ?? .normal
+    }
+}
+
 struct MemoryUsage {
     var used: Int64
     var total: Int64
+    var pressure: MemoryPressure = .normal
     var ratio: Double { total > 0 ? min(1, Double(used) / Double(total)) : 0 }
 }
 
@@ -125,6 +137,7 @@ struct SystemMemory: MemoryService {
         guard status == KERN_SUCCESS else { return MemoryUsage(used: 0, total: total) }
         let appPages = Int64(stats.internal_page_count) - Int64(stats.purgeable_count)
         let pages = appPages + Int64(stats.wire_count) + Int64(stats.compressor_page_count)
-        return MemoryUsage(used: pages * Int64(vm_kernel_page_size), total: total)
+        return MemoryUsage(used: pages * Int64(vm_kernel_page_size), total: total,
+                           pressure: .current)
     }
 }

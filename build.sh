@@ -29,7 +29,13 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSAppleEventsUsageDescription</key>
-  <string>Çöp sepetini boşaltmak için Finder'a komut gönderilir.</string>
+  <string>Çöp sepetini boşaltmak ve açılışta başlayan uygulamaları yönetmek için kullanılır.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Büyük ve kopya dosyaları bulmak için taranır.</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Büyük ve kopya dosyaları bulmak için taranır.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Büyük ve kopya dosyaları bulmak için taranır.</string>
 </dict>
 </plist>
 PLIST

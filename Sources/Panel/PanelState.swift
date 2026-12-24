@@ -60,6 +60,8 @@ final class PanelState: ObservableObject {
         case .trash: emptyTrash()
         case .cleaner: CleanerWindowController.shared.show()
         case .memory: MemoryWindowController.shared.show()
+        case .startup: StartupWindowController.shared.show()
+        case .files: FilesWindowController.shared.show()
         case .uninstaller: UninstallerWindowController.shared.show()
         case .eject: ejectAll()
         case .hidden: toggleHidden()

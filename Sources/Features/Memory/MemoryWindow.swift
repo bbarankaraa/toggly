@@ -120,15 +120,33 @@ struct MemoryView: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text("\(formatMemory(model.usage.used)) / \(formatMemory(model.usage.total)) kullanılıyor")
                     .font(.title3.weight(.semibold)).monospacedDigit()
-                ProgressView(value: model.usage.ratio).tint(model.usage.ratio > 0.85 ? .orange : .cyan)
-                Text("Kapatmak istediklerini seç. Kilitlediğin uygulamalara dokunulmaz.")
-                    .font(.caption).foregroundStyle(.secondary)
+                ProgressView(value: model.usage.ratio).tint(pressureColor)
+                HStack(spacing: 5) {
+                    Circle().fill(pressureColor).frame(width: 7, height: 7)
+                    Text(pressureText).font(.caption).foregroundStyle(.secondary)
+                }
             }
             Button { model.reload() } label: { Image(systemName: "arrow.clockwise") }
                 .help("Yenile")
                 .disabled(model.phase != .ready)
         }
         .padding(16)
+    }
+
+    private var pressureColor: Color {
+        switch model.usage.pressure {
+        case .normal: return .green
+        case .warning: return .yellow
+        case .critical: return .red
+        }
+    }
+
+    private var pressureText: String {
+        switch model.usage.pressure {
+        case .normal: return "Bellek rahat, şu an bir şey kapatmana gerek yok."
+        case .warning: return "Bellek zorlanıyor, kullanmadıklarını kapatmak rahatlatır."
+        case .critical: return "Bellek dolmak üzere, büyük uygulamaları kapat."
+        }
     }
 
     private var list: some View {
