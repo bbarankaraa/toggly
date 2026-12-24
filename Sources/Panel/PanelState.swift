@@ -59,6 +59,7 @@ final class PanelState: ObservableObject {
         case .keyboard: toggleKeyboard()
         case .trash: emptyTrash()
         case .cleaner: CleanerWindowController.shared.show()
+        case .memory: MemoryWindowController.shared.show()
         case .uninstaller: UninstallerWindowController.shared.show()
         case .eject: ejectAll()
         case .hidden: toggleHidden()

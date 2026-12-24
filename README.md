@@ -20,6 +20,7 @@ araçları tek bir panelde toplar.
 - **Pencere yerleştirme:** kendi kısayolunla aktif pencereyi tam ya da neredeyse tam kapla.
 - **Uygulama kaldırıcı:** uygulamayı ve yalnızca ona ait kalıntıları bul; neyin silineceğini sen seç.
 - **Sistem temizliği:** önbellek, günlük, çökme raporu ve geçici dosyaları tara; seçtiklerini çöpe taşı.
+- **Bellek temizliği:** açık uygulamaları RAM kullanımına göre gör, seçtiklerini kapat; istediklerini kilitleyip koru.
 - **Temizlik modu:** klavyeyi silerken ekranı karart ve tuşları kilitle.
 - **Rutin:** günlük görevler, haftalık ve aylık ilerleme.
 - **Paneli özelleştir:** kutucukları sırala, kaldır, geri ekle; kompakt mod.
@@ -60,7 +61,7 @@ Sources/
   System/      sistem servisleri (mikrofon, klavye ışığı, çöp, diskler, gizli dosyalar)
   Panel/       menü çubuğu paneli ve özelleştirme penceresi
   Settings/    ayarlar penceresi
-  Features/    rutin, temizlik, kaldırıcı, pencere yerleştirme, metin kopyalama, temizlik modu
+  Features/    rutin, temizlik, bellek, kaldırıcı, pencere yerleştirme, metin kopyalama, temizlik modu
 ```
 
 ## Gereksinimler

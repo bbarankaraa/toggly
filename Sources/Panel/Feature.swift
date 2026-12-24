@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Feature: String, CaseIterable, Identifiable {
-    case mic, keyboard, trash, cleaner, uninstaller, eject, hidden, textCapture, cleaning
+    case mic, keyboard, trash, cleaner, memory, uninstaller, eject, hidden, textCapture, cleaning
     var id: String { rawValue }
 
     var title: String {
@@ -10,6 +10,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .keyboard: return "Klavye Işığı"
         case .trash: return "Çöpü Boşalt"
         case .cleaner: return "Sistem Temizliği"
+        case .memory: return "Bellek Temizliği"
         case .uninstaller: return "Uygulama Kaldır"
         case .eject: return "Diskleri Çıkar"
         case .hidden: return "Gizli Dosyalar"
@@ -21,6 +22,7 @@ enum Feature: String, CaseIterable, Identifiable {
     var panelTitle: String {
         switch self {
         case .cleaner: return "Temizlik"
+        case .memory: return "Bellek"
         case .uninstaller: return "Kaldırıcı"
         default: return title
         }
@@ -32,6 +34,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .keyboard: return "light.max"
         case .trash: return "trash.fill"
         case .cleaner: return "wand.and.stars"
+        case .memory: return "memorychip"
         case .uninstaller: return "xmark.app.fill"
         case .eject: return "eject.fill"
         case .hidden: return "eye.fill"
@@ -46,6 +49,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .keyboard: return .orange
         case .trash: return .gray
         case .cleaner: return .teal
+        case .memory: return .cyan
         case .uninstaller: return .pink
         case .eject: return .blue
         case .hidden: return .purple
@@ -58,6 +62,7 @@ enum Feature: String, CaseIterable, Identifiable {
         switch self {
         case .trash: return "Kalıcı"
         case .cleaner: return "Çöp dosyalar"
+        case .memory: return "RAM boşalt"
         case .uninstaller: return "Uygulama sil"
         case .eject: return "Harici"
         case .textCapture: return "Ekrandan"

@@ -34,6 +34,10 @@ enum Background {
     }
 }
 
+func formatMemory(_ bytes: Int64) -> String {
+    ByteCountFormatter.string(fromByteCount: bytes, countStyle: .memory)
+}
+
 func formatSize(_ bytes: Int64) -> String {
     ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
 }

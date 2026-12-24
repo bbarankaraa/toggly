@@ -35,6 +35,10 @@ final class AppSettings: ObservableObject {
     }
     @Published var hiddenFeatures: Set<String> { didSet { d.set(Array(hiddenFeatures), forKey: "hiddenFeatures") } }
 
+    @Published var memoryProtected: Set<String> {
+        didSet { d.set(Array(memoryProtected), forKey: "memoryProtected") }
+    }
+
     @Published var snapMaximizeEnabled: Bool {
         didSet { d.set(snapMaximizeEnabled, forKey: "snapMaximizeEnabled"); HotKeyManager.shared.reload() }
     }
@@ -64,7 +68,8 @@ final class AppSettings: ObservableObject {
     private init() {
         d.register(defaults: ["keyboardLevel": 0.5, "escCount": 5, "confirmTrash": true,
                               "ocrLanguage": OCRLanguage.auto.rawValue, "ocrJoinLines": false,
-                              "snapMaximizeEnabled": true, "snapAlmostEnabled": true])
+                              "snapMaximizeEnabled": true, "snapAlmostEnabled": true,
+                              "memoryProtected": ["com.google.Chrome"]])
         keyboardLevel = d.double(forKey: "keyboardLevel")
         escCount = d.integer(forKey: "escCount")
         confirmTrash = d.bool(forKey: "confirmTrash")
@@ -72,6 +77,7 @@ final class AppSettings: ObservableObject {
         ocrLanguage = OCRLanguage(rawValue: d.string(forKey: "ocrLanguage") ?? "") ?? .auto
         ocrJoinLines = d.bool(forKey: "ocrJoinLines")
         hiddenFeatures = Set(d.stringArray(forKey: "hiddenFeatures") ?? [])
+        memoryProtected = Set(d.stringArray(forKey: "memoryProtected") ?? [])
         var order = (d.stringArray(forKey: "featureOrder") ?? []).compactMap(Feature.init(rawValue:))
         order += Feature.allCases.filter { !order.contains($0) }
         featureOrder = order
