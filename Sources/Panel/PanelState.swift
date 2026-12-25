@@ -8,6 +8,7 @@ enum PanelPage: String, CaseIterable {
 final class PanelState: ObservableObject {
     @Published var micMuted = false
     @Published var keyboardOn = false
+    @Published var darkMode = false
     @Published var hiddenShown = false
     @Published var serverCount = 0
     @Published var message: String?
@@ -26,6 +27,7 @@ final class PanelState: ObservableObject {
     }
 
     func refresh() {
+        darkMode = services.appearance.isDark
         Background.run({ [services] in
             (services.microphone.isMuted, services.backlight.isOn, services.hiddenFiles.isShown)
         }, then: { [weak self] mic, keyboard, hidden in
@@ -50,6 +52,11 @@ final class PanelState: ObservableObject {
             model.icon = keyboardOn ? "light.max" : "light.min"
             model.subtitle = keyboardOn ? "Açık" : "Kapalı"
             model.active = keyboardOn
+        case .appearance:
+            model.icon = darkMode ? "moon.fill" : "sun.max.fill"
+            model.title = darkMode ? "Koyu Mod" : "Açık Mod"
+            model.subtitle = darkMode ? "Açığa geç" : "Koyuya geç"
+            model.active = darkMode
         case .hidden:
             model.icon = hiddenShown ? "eye.fill" : "eye.slash.fill"
             model.subtitle = hiddenShown ? "Görünür" : "Gizli"
@@ -67,6 +74,7 @@ final class PanelState: ObservableObject {
         switch feature {
         case .mic: toggleMic()
         case .keyboard: toggleKeyboard()
+        case .appearance: toggleAppearance()
         case .trash: emptyTrash()
         case .cleaner: CleanerWindowController.shared.show()
         case .memory: MemoryWindowController.shared.show()
@@ -108,6 +116,18 @@ final class PanelState: ObservableObject {
         keyboardOn = services.backlight.toggle(level: settings.keyboardLevel)
         let percent = Int((settings.keyboardLevel * 100).rounded())
         flash(keyboardOn ? "Klavye ışığı %\(percent) açıldı" : "Klavye ışığı kapatıldı")
+    }
+
+    private func toggleAppearance() {
+        let dark = !darkMode
+        runBusy({ [services] in services.appearance.setDark(dark) }) { [weak self] error in
+            if error != nil {
+                self?.flash("Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'dan System Events izni ver")
+            } else {
+                self?.darkMode = dark
+                self?.flash(dark ? "Koyu moda geçildi" : "Açık moda geçildi")
+            }
+        }
     }
 
     private func emptyTrash() {

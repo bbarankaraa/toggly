@@ -13,6 +13,7 @@ araçları tek bir panelde toplar.
 
 - **Mikrofon:** tek tıkla sessize al ya da aç.
 - **Klavye ışığı:** aç / kapat; açılış seviyesi ayarlardan seçilir.
+- **Koyu / açık mod:** Mac'in görünümünü tek tıkla değiştir.
 - **Çöpü boşalt:** isteğe bağlı onayla.
 - **Diskleri çıkar:** tüm harici diskleri tek seferde.
 - **Gizli dosyalar:** Finder'da göster ya da gizle.
@@ -61,7 +62,7 @@ swift tools/make_icons.swift
 Sources/
   App/         uygulama girişi ve menü çubuğu simgesi
   Core/        ayarlar, pencere temeli, uyarılar, kabuk yardımcıları
-  System/      sistem servisleri (mikrofon, klavye ışığı, çöp, diskler, gizli dosyalar)
+  System/      sistem servisleri (mikrofon, klavye ışığı, görünüm, çöp, diskler, gizli dosyalar)
   Panel/       menü çubuğu paneli ve özelleştirme penceresi
   Settings/    ayarlar penceresi
   Features/    rutin, temizlik, bellek, başlangıç, sunucular, dosyalar, kaldırıcı, pencere yerleştirme, metin kopyalama, temizlik modu

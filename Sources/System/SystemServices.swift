@@ -29,18 +29,25 @@ protocol HiddenFilesControl {
     func toggle() -> Bool
 }
 
+protocol AppearanceControl {
+    var isDark: Bool { get }
+    func setDark(_ dark: Bool) -> String?
+}
+
 struct SystemServices {
     var microphone: MicrophoneControl
     var backlight: BacklightControl
     var trash: TrashControl
     var disks: DiskControl
     var hiddenFiles: HiddenFilesControl
+    var appearance: AppearanceControl
 
     static let live = SystemServices(
         microphone: Microphone(),
         backlight: KeyboardBacklight.shared,
         trash: Trash(),
         disks: Disks(),
-        hiddenFiles: HiddenFiles()
+        hiddenFiles: HiddenFiles(),
+        appearance: Appearance()
     )
 }

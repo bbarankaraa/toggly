@@ -1,13 +1,14 @@
 import SwiftUI
 
 enum Feature: String, CaseIterable, Identifiable {
-    case mic, keyboard, trash, cleaner, memory, startup, servers, files, uninstaller, eject, hidden, textCapture, cleaning
+    case mic, keyboard, appearance, trash, cleaner, memory, startup, servers, files, uninstaller, eject, hidden, textCapture, cleaning
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .mic: return "Mikrofon"
         case .keyboard: return "Klavye Işığı"
+        case .appearance: return "Koyu / Açık Mod"
         case .trash: return "Çöpü Boşalt"
         case .cleaner: return "Sistem Temizliği"
         case .memory: return "Bellek Temizliği"
@@ -24,6 +25,7 @@ enum Feature: String, CaseIterable, Identifiable {
 
     var panelTitle: String {
         switch self {
+        case .appearance: return "Görünüm"
         case .cleaner: return "Temizlik"
         case .memory: return "Bellek"
         case .startup: return "Başlangıç"
@@ -38,6 +40,7 @@ enum Feature: String, CaseIterable, Identifiable {
         switch self {
         case .mic: return "mic.fill"
         case .keyboard: return "light.max"
+        case .appearance: return "moon.fill"
         case .trash: return "trash.fill"
         case .cleaner: return "wand.and.stars"
         case .memory: return "memorychip"
@@ -56,6 +59,7 @@ enum Feature: String, CaseIterable, Identifiable {
         switch self {
         case .mic: return .red
         case .keyboard: return .orange
+        case .appearance: return .indigo
         case .trash: return .gray
         case .cleaner: return .teal
         case .memory: return .cyan
@@ -81,7 +85,7 @@ enum Feature: String, CaseIterable, Identifiable {
         case .eject: return "Harici"
         case .textCapture: return "Ekrandan"
         case .cleaning: return "Klavye kilidi"
-        case .mic, .keyboard, .hidden, .servers: return ""
+        case .mic, .keyboard, .appearance, .hidden, .servers: return ""
         }
     }
 }

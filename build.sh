@@ -29,7 +29,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSAppleEventsUsageDescription</key>
-  <string>Çöp sepetini boşaltmak ve açılışta başlayan uygulamaları yönetmek için kullanılır.</string>
+  <string>Çöp sepetini boşaltmak, koyu ve açık mod arasında geçmek ve açılışta başlayan uygulamaları yönetmek için kullanılır.</string>
   <key>NSDownloadsFolderUsageDescription</key>
   <string>Büyük ve kopya dosyaları bulmak için taranır.</string>
   <key>NSDesktopFolderUsageDescription</key>
